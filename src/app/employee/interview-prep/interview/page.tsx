@@ -16,6 +16,7 @@ import EmployeeSidebar from "@/components/EmployeeSidebar";
 import {
   createInterview,
   getInterviewSession,
+  completeInterview,
   submitInterviewAnswer,
   getInterviewResult,
   type InterviewQuestion,
@@ -610,35 +611,23 @@ export default function InterviewSetupPage() {
         currentQuestionIndex >=
         questions.length - 1;
 
-      if (isLastQuestion) {
-        /*
-         * Do NOT just show "completed".
-         *
-         * First fetch the actual result from:
-         *
-         * GET
-         * /session/<id>/result/
-         */
+     if (isLastQuestion) {
+  console.log("LAST QUESTION SUBMITTED.");
 
-        console.log(
-          "LAST QUESTION SUBMITTED."
-        );
+  console.log("COMPLETING INTERVIEW...");
 
-        console.log(
-          "LOADING FINAL INTERVIEW RESULT..."
-        );
+  await completeInterview(sessionId);
 
-        await loadInterviewResult(
-          sessionId
-        );
+  console.log(
+    "INTERVIEW COMPLETED. LOADING FINAL INTERVIEW RESULT..."
+  );
 
-        setInterviewCompleted(
-          true
-        );
+  await loadInterviewResult(sessionId);
 
-        return;
-      }
+  setInterviewCompleted(true);
 
+  return;
+}
       /* -------------------------------------------------------
          NEXT QUESTION
       ------------------------------------------------------- */

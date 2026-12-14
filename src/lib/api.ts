@@ -876,6 +876,15 @@ export const getInterviewResult =
 
     return result;
   };
+  export const completeInterview = async (
+  sessionId: string | number
+) => {
+  const response = await api.post(
+    `/interview-prep/session/${sessionId}/complete/`
+  );
+
+  return response.data;
+};
 
 /* =========================================================
    QUICK PRACTICE - GENERATE QUESTIONS

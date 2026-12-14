@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -13,6 +14,7 @@ import {
   Sparkles,
   UserCircle,
   LogOut,
+  MessageSquare,
 } from "lucide-react";
 
 import { api, clearAuthTokens } from "@/lib/api";
@@ -34,8 +36,13 @@ const navigationItems = [
     path: "/employee/resume-builder",
   },
   {
-    label: "Interview Prep",
+    label: "Jobs",
     icon: BriefcaseBusiness,
+    path: "/employee/jobs",
+  },
+  {
+    label: "Interview Prep",
+    icon: MessageSquare,
     path: "/employee/interview-prep",
   },
   {
@@ -167,9 +174,7 @@ export default function EmployeeSidebar() {
           : "w-[236px]"
       }`}
     >
-      {/* =====================================================
-          LOGO
-      ===================================================== */}
+      {/* LOGO */}
 
       <div
         className={`flex h-[82px] shrink-0 items-center border-b border-[#e8edf4] ${
@@ -179,7 +184,6 @@ export default function EmployeeSidebar() {
         }`}
       >
         <div className="flex items-center gap-3">
-
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2463eb] text-white">
             <Sparkles size={21} />
           </div>
@@ -195,30 +199,22 @@ export default function EmployeeSidebar() {
               </p>
             </div>
           )}
-
         </div>
       </div>
 
-      {/* =====================================================
-          NAVIGATION
-      ===================================================== */}
+      {/* NAVIGATION */}
 
       <nav className="flex-1 overflow-y-auto px-3 py-4">
-
         <div className="space-y-1">
-
           {navigationItems.map((item) => {
             const Icon = item.icon;
-            const active =
-              isActive(item.path);
+            const active = isActive(item.path);
 
             return (
               <button
                 key={item.label}
                 type="button"
-                onClick={() =>
-                  router.push(item.path)
-                }
+                onClick={() => router.push(item.path)}
                 title={
                   collapsed
                     ? item.label
@@ -247,17 +243,12 @@ export default function EmployeeSidebar() {
               </button>
             );
           })}
-
         </div>
-
       </nav>
 
-      {/* =====================================================
-          USER SECTION
-      ===================================================== */}
+      {/* USER SECTION */}
 
       <div className="shrink-0 border-t border-[#e8edf4] p-3">
-
         <div
           className={`rounded-xl bg-[#f7f9fc] ${
             collapsed
@@ -265,9 +256,6 @@ export default function EmployeeSidebar() {
               : "px-3 py-2.5"
           }`}
         >
-
-          {/* USER INFO */}
-
           <div
             className={`flex items-center ${
               collapsed
@@ -275,16 +263,13 @@ export default function EmployeeSidebar() {
                 : "justify-between"
             }`}
           >
-
             <div className="flex items-center gap-3">
-
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#edf4ff] text-[#2463eb]">
                 <UserCircle size={18} />
               </div>
 
               {!collapsed && (
                 <div className="min-w-0">
-
                   <p className="max-w-[125px] truncate text-[11px] font-semibold text-[#102a56]">
                     {loadingProfile
                       ? "Loading..."
@@ -296,10 +281,8 @@ export default function EmployeeSidebar() {
                       ? "Loading account..."
                       : displayEmail}
                   </p>
-
                 </div>
               )}
-
             </div>
 
             {!collapsed && (
@@ -308,7 +291,6 @@ export default function EmployeeSidebar() {
                 className="shrink-0 text-[#9aa8ba]"
               />
             )}
-
           </div>
 
           {/* LOGOUT */}
@@ -323,12 +305,9 @@ export default function EmployeeSidebar() {
                 size={10}
                 strokeWidth={1.8}
               />
-
               Logout
             </button>
           )}
-
-          {/* COLLAPSED LOGOUT */}
 
           {collapsed && (
             <button
@@ -343,14 +322,10 @@ export default function EmployeeSidebar() {
               />
             </button>
           )}
-
         </div>
-
       </div>
 
-      {/* =====================================================
-          COLLAPSE BUTTON
-      ===================================================== */}
+      {/* COLLAPSE BUTTON */}
 
       <button
         type="button"
@@ -370,7 +345,6 @@ export default function EmployeeSidebar() {
           <ChevronLeft size={14} />
         )}
       </button>
-
     </aside>
   );
 }
